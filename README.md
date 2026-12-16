@@ -20,13 +20,17 @@ Modern portfolio site with a template-style frontend and a Node.js backend.
 ## Run Locally
 
 1. Install dependencies:
-   npm install
+   npm ci
 
 2. Start server:
    npm start
 
 3. Open:
    http://localhost:3000
+
+## Repository hygiene
+
+Dependencies are recreated from the committed lockfile with `npm ci`. Do not commit `node_modules/` or local `.env` files; copy `.env.example` if you need a local configuration. GitHub Pages only hosts the static frontend; the Express API requires a Node.js host.
 
 ## API Endpoints
 
@@ -57,7 +61,7 @@ If GitHub rate-limits requests, the page shows a fallback message.
 
 Use a Web Service deployment.
 
-- Build command: `npm install`
+- Build command: `npm ci`
 - Run command: `npm start`
 - Health check path: `/api/health`
 
