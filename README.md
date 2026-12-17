@@ -5,7 +5,7 @@ Modern portfolio site with a template-style frontend and a Node.js backend.
 ## What Is Included
 
 - Responsive multi-page portfolio (Home, About, Projects, Contact)
-- Express backend API for projects and contact form
+- Express backend API for projects; direct email contact works on static hosting
 - Live GitHub repositories on the Projects page
 - README preview for each repository card (fetched from GitHub API)
 
@@ -14,7 +14,7 @@ Modern portfolio site with a template-style frontend and a Node.js backend.
 - Frontend: HTML, CSS, Vanilla JavaScript
 - Backend: Node.js, Express
 - Data source:
-  - Local API endpoints (`/api/projects`, `/api/contact`)
+  - Local API endpoints (`/api/projects` and `/api/health`)
   - GitHub REST API for repos and README excerpts
 
 ## Run Locally
@@ -32,12 +32,17 @@ Modern portfolio site with a template-style frontend and a Node.js backend.
 
 Dependencies are recreated from the committed lockfile with `npm ci`. Do not commit `node_modules/` or local `.env` files; copy `.env.example` if you need a local configuration. GitHub Pages only hosts the static frontend; the Express API requires a Node.js host.
 
+## Contact and tests
+
+The contact page opens the visitor's email app. The website does not retain
+messages or claim to deliver them on the server. Use `npm test` to verify the
+local pages, static asset routing, JSON API and missing routes.
+
 ## API Endpoints
 
 - GET `/api/health`
 - GET `/api/projects`
 - GET `/api/projects/:id`
-- POST `/api/contact`
 
 ## GitHub Repositories + README Previews
 

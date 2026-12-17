@@ -12,7 +12,6 @@ document.addEventListener("DOMContentLoaded", () => {
   setupSmoothScroll();
   loadFeaturedProjects();
   loadGitHubRepositories();
-  setupContactForm();
 });
 
 let cachedRepos = [];
@@ -301,51 +300,6 @@ function renderRepoCard(repo, readmePreview) {
       <a class="repo-link" href="${repo.html_url}" target="_blank" rel="noopener noreferrer">Open on GitHub</a>
     </article>
   `;
-}
-
-function setupContactForm() {
-  const form = document.getElementById("contact-form");
-  const statusBox = document.getElementById("form-status");
-  if (!form || !statusBox) return;
-
-  form.addEventListener("submit", async (event) => {
-    event.preventDefault();
-
-    const payload = {
-      name: document.getElementById("name")?.value?.trim() || "",
-      email: document.getElementById("email")?.value?.trim() || "",
-      subject: document.getElementById("subject")?.value?.trim() || "",
-      message: document.getElementById("message")?.value?.trim() || ""
-    };
-
-    if (!payload.name || !payload.email || !payload.subject || !payload.message) {
-      setFormStatus(statusBox, "Please fill in all fields.", "error");
-      return;
-    }
-
-    try {
-      const response = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload)
-      });
-
-      if (!response.ok) {
-        throw new Error("Submission failed");
-      }
-
-      form.reset();
-      setFormStatus(statusBox, "Message sent successfully.", "success");
-    } catch (_error) {
-      setFormStatus(statusBox, "Could not send the message right now.", "error");
-    }
-  });
-}
-
-function setFormStatus(node, message, variant) {
-  node.textContent = message;
-  node.classList.remove("success", "error");
-  node.classList.add(variant);
 }
 
 function escapeHtml(value) {
